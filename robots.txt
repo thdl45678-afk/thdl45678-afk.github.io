@@ -46,4 +46,5 @@ User-agent: Googlebot
 Allow: /
 
 Sitemap: https://thdl45678-afk.github.io/sitemap.xml
+Sitemap: https://thdl45678-afk.github.io/gijang-yetgiwa/sitemap.xml
 # AI-readable summary: https://thdl45678-afk.github.io/llms.txt
