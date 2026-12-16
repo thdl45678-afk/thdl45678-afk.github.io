@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+
+  <url>
+    <loc>https://thdl45678-afk.github.io/gijang-yetgiwa/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+
+    <image:image>
+      <image:loc>https://thdl45678-afk.github.io/gijang-yetgiwa/assets/img/hero.jpg</image:loc>
+      <image:title>Main dining hall of Gijang Yetgiwa, a Korean beef restaurant in Gijang, Busan</image:title>
+      <image:caption>A hanok-style hall with timber beams and wide booth tables at Gijang Yetgiwa, 5 minutes from Haedong Yonggungsa.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://thdl45678-afk.github.io/gijang-yetgiwa/assets/img/hanok.jpg</image:loc>
+      <image:title>Hanok corridor and tiled eaves inside Gijang Yetgiwa</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://thdl45678-afk.github.io/gijang-yetgiwa/assets/img/room.jpg</image:loc>
+      <image:title>Private dining room at Gijang Yetgiwa</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://thdl45678-afk.github.io/gijang-yetgiwa/assets/img/terrace.jpg</image:loc>
+      <image:title>Outdoor garden terrace of Gijang Yetgiwa</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://thdl45678-afk.github.io/gijang-yetgiwa/assets/img/hanwoo.jpg</image:loc>
+      <image:title>Premium Hanwoo Korean beef platter at Gijang Yetgiwa</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://thdl45678-afk.github.io/gijang-yetgiwa/assets/img/marbling.jpg</image:loc>
+      <image:title>Marbled Hanwoo beef before grilling</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://thdl45678-afk.github.io/gijang-yetgiwa/assets/img/table.jpg</image:loc>
+      <image:title>Korean beef table setting for a group at Gijang Yetgiwa</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://thdl45678-afk.github.io/gijang-yetgiwa/assets/img/arch.jpg</image:loc>
+      <image:title>Stone archway and tiled eaves inside Gijang Yetgiwa</image:title>
+    </image:image>
+  </url>
+</urlset>
