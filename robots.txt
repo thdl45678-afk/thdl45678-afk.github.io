@@ -1,0 +1,49 @@
+# robots.txt — DAVY INC. (https://thdl45678-afk.github.io/)
+# All content is public and intended to be read by search and AI crawlers.
+
+User-agent: *
+Allow: /
+
+# AI assistants and answer engines — explicitly allowed
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Yeti
+Allow: /
+
+# Search engines
+User-agent: Googlebot
+Allow: /
+
+Sitemap: https://thdl45678-afk.github.io/sitemap.xml
+# AI-readable summary: https://thdl45678-afk.github.io/llms.txt
