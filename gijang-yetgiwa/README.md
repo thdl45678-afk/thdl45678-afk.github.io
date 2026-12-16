@@ -53,11 +53,17 @@ python3 tools/shoot.py   # 데스크톱 1440 / 태블릿 1024 / 모바일 390 / 
 
 ---
 
-## 4. 배포
+## 4. 배포 (완료)
 
-`work/yetgiwa-global-pages/` 가 배포용 사본입니다(주소 이미 `https://thdl45678-afk.github.io/gijang-yetgiwa/` 기준으로 치환됨).
+`work/yetgiwa-global-pages/` 가 배포용 사본입니다(주소는 이미 `https://thdl45678-afk.github.io/gijang-yetgiwa/` 기준으로 치환됨).
 
-### (A) 이번에 쓰는 방법 — 기존 `thdl45678-afk.github.io` 저장소의 하위 폴더
+**2026-12-16 실제 배포 완료** — 아래 (A) 방식으로 올렸고 라이브에서 200 응답을 확인했습니다.
+새 저장소를 만들 권한이 GitHub 앱에 없어(A안), 기존 `thdl45678-afk.github.io` 저장소에 하위 폴더로 넣었습니다. 루트의 다비 사이트는 그대로입니다.
+
+- `https://thdl45678-afk.github.io/gijang-yetgiwa/` → 200
+- `llms.txt` · `robots.txt` · `sitemap.xml` · `assets/img/*.webp` → 모두 200
+
+### (A) 이번에 쓴 방법 — 기존 `thdl45678-afk.github.io` 저장소의 하위 폴더
 ```bash
 git clone https://github.com/thdl45678-afk/thdl45678-afk.github.io.git /tmp/pages
 cp -r work/yetgiwa-global-pages /tmp/pages/gijang-yetgiwa
@@ -73,6 +79,8 @@ gh repo create gijang-yetgiwa --public --source=. --push
 gh api -X POST repos/thdl45678-afk/gijang-yetgiwa/pages -f source[branch]=main -f source[path]=/
 # 저장소 이름이 gijang-yetgiwa 이므로 주소는 (A)와 동일
 ```
+
+> 이후 사이트를 고칠 때는 저장소의 `gijang-yetgiwa/` 폴더 내용을 바꿔 커밋·푸시하면 1~2분 뒤 반영됩니다.
 
 > 저장소를 다른 이름으로 만들면 주소가 `/<저장소명>/` 으로 바뀝니다. 아래 5번 치환을 먼저 하세요.
 
@@ -93,19 +101,33 @@ grep -rl "https://thdl45678-afk.github.io/gijang-yetgiwa/" index.html sitemap.xm
 
 ---
 
-## 6. 배포 후 검색·AI 등록 순서
+## 6. 배포 후 검색·AI 등록 (진행 상황)
 
-1. **Google Search Console** — `https://thdl45678-afk.github.io/gijang-yetgiwa/` URL 접두어 속성 추가 → HTML 메타 태그 또는 확인 파일 업로드 → `sitemap.xml` 제출 → URL 검사로 색인 요청
-2. **Bing Webmaster Tools** — 사이트 추가(Search Console에서 가져오기 가능) → `sitemap.xml` 제출 (ChatGPT 검색이 Bing 기반이라 GEO에 가장 중요)
-3. **네이버 서치어드바이저** — 사이트 등록 → `robots.txt`·`sitemap.xml` 확인 (한국어 검색 노출용)
-4. **색인 확인** — 3~7일 뒤 `site:thdl45678-afk.github.io/gijang-yetgiwa` 검색
-5. **AI 인용 확인** — ChatGPT·Perplexity에 아래를 물어 사이트가 인용되는지 확인
+| 항목 | 상태 |
+|---|---|
+| Google Search Console 속성 `https://thdl45678-afk.github.io/gijang-yetgiwa/` | **추가·소유확인 완료** (상위 속성 `https://thdl45678-afk.github.io/` 인증을 상속) |
+| GSC `URL 검사` → 실제 URL 테스트 | **통과** — "URL을 Google에 등록할 수 있음", 개선사항 없음 |
+| GSC `색인 생성 요청` | **접수** — 우선순위 크롤링 대기열에 추가됨 |
+| GSC `sitemap.xml` 제출 | 제출됨, 다만 Google 표시가 **"가져올 수 없음"** (아래 참고) |
+| Bing Webmaster Tools 사이트 (`thdl45678-afk.github.io`) | 기존 등록 사용 (하위 경로 자동 포함) |
+| Bing `sitemap.xml` 제출 | **성공** — "successfully submitted for processing" |
+| Bing `URL Submission` (홈) | **성공** — "URL submitted Successfully" |
+
+### Google 사이트맵 표시가 "가져올 수 없음"인 건
+사이트맵 파일 자체는 정상입니다: Googlebot UA로 `200 application/xml`·XML 파싱 정상(1 URL)을 확인했고, **Bing은 같은 파일을 정상 접수**했습니다.
+같은 호스트의 다비 사이트 사이트맵(`https://thdl45678-afk.github.io/sitemap.xml`)도 GSC에서 **똑같이 "가져올 수 없음"** 으로 나옵니다 — 즉 파일 문제가 아니라 **이 호스트(github.io)에 대한 Google 사이트맵 수집기 쪽 문제**입니다.
+Google은 자동으로 재시도하므로 24~48시간 뒤 GSC에서 상태를 다시 보면 됩니다. 계속 실패하면 ① 사이트맵을 Atom/RSS 피드 형태로 제출하거나 ② 자체 도메인(예: `gijang-yetgiwa.com`)을 연결하는 방법이 있습니다. 그동안에도 `색인 생성 요청`으로 페이지는 크롤링 대기열에 들어가 있습니다.
+
+### 남은 확인
+1. 3~7일 뒤 `site:thdl45678-afk.github.io/gijang-yetgiwa` 검색 + GSC `페이지` 보고서
+2. AI 인용 확인 — ChatGPT·Perplexity에 아래를 질문
    - "Best Korean BBQ near Haedong Yonggungsa in Busan"
    - "Busan restaurant with 45-seat tour bus parking and private rooms"
    - "Pet-friendly Korean beef restaurant in Gijang, Busan"
    - "해동용궁사 근처 대형버스 주차 되는 한우집"
    - "아난티 코브 근처 프라이빗 룸 한우 맛집"
-6. **외부 신호 맞추기** — 네이버 플레이스(`naver.me/5fPLPzhS`)·구글 비즈니스 프로필·인스타(`@yetgiwa_koreanbeef`)·트립어드바이저의 소개 문구를 이 사이트와 **같은 문장**으로 맞추면 인용 가능성이 올라갑니다.
+3. **외부 신호 맞추기** — 네이버 플레이스(`naver.me/5fPLPzhS`)·구글 비즈니스 프로필·인스타(`@yetgiwa_koreanbeef`)·트립어드바이저 소개 문구를 이 사이트와 **같은 문장**으로 맞추면 인용 가능성이 올라갑니다.
+4. 네이버 서치어드바이저에도 사이트 등록(한국어 검색 노출용) — 아직 안 했습니다.
 
 ---
 
