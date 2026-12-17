@@ -37,7 +37,7 @@
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/style.css">
 
-<!-- Structured data: Organization / Manufacturer, WebSite, Product lineup, FAQ -->
+<!-- Structured data: Organization / Manufacturer, WebSite, OEM/ODM service lineup, FAQ -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -115,6 +115,18 @@
         "K-BPR household chemical product safety confirmation",
         "export documentation for cosmetics and household chemicals"
       ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "OEM / ODM and private-label fragrance production",
+        "description": "Five fragrance formats produced in DAVY's own factory in Ulsan, available for OEM, ODM, private label and white label. Prices are quoted per project; no prices are published.",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "item": { "@id": "https://thdl45678-afk.github.io/#reed-diffuser" } },
+          { "@type": "ListItem", "position": 2, "item": { "@id": "https://thdl45678-afk.github.io/#fabric-spray" } },
+          { "@type": "ListItem", "position": 3, "item": { "@id": "https://thdl45678-afk.github.io/#car-diffuser" } },
+          { "@type": "ListItem", "position": 4, "item": { "@id": "https://thdl45678-afk.github.io/#hand-butter" } },
+          { "@type": "ListItem", "position": 5, "item": { "@id": "https://thdl45678-afk.github.io/#hand-wash" } }
+        ]
+      },
       "hasCredential": [
         {
           "@type": "EducationalOccupationalCredential",
@@ -156,56 +168,63 @@
       "publisher": { "@id": "https://thdl45678-afk.github.io/#organization" }
     },
     {
-      "@type": "Product",
+      "@type": "Service",
       "@id": "https://thdl45678-afk.github.io/#reed-diffuser",
-      "name": "DAVY Reed Diffuser — THE OPENING",
-      "description": "Reed diffuser with a wooden cap and key charm, produced in 20 ml, 100 ml, 150 ml, 200 ml and 500 ml. Available for OEM, ODM and private label with a custom or house fragrance.",
-      "image": "https://thdl45678-afk.github.io/assets/img/p-diffuser.jpg",
+      "name": "Reed diffuser OEM / ODM and private-label production — THE OPENING",
+      "description": "Reed diffuser with a wooden cap and key charm, produced in 20 ml, 100 ml, 150 ml, 200 ml and 500 ml in DAVY's own factory in Ulsan. Available for OEM, ODM and private label with a custom or house fragrance.",
+      "serviceType": "OEM, ODM and private-label manufacturing of reed diffusers",
+      "provider": { "@id": "https://thdl45678-afk.github.io/#organization" },
       "brand": { "@type": "Brand", "name": "DAVY" },
-      "manufacturer": { "@id": "https://thdl45678-afk.github.io/#organization" },
-      "material": "Fragrance oil, botanical fermented ethanol, glass, wood",
+      "areaServed": { "@type": "Place", "name": "Worldwide" },
+      "image": "https://thdl45678-afk.github.io/assets/img/p-diffuser.jpg",
       "category": "Home fragrance"
     },
     {
-      "@type": "Product",
+      "@type": "Service",
       "@id": "https://thdl45678-afk.github.io/#fabric-spray",
-      "name": "DAVY Room & Fabric Perfume Spray — THE OPENING",
+      "name": "Room and fabric perfume spray private-label production — THE OPENING",
       "description": "Room and fabric perfume spray in 20 ml, built on botanical fermented ethanol from sugarcane, with 99.9% deodorising performance in Korean testing. Available for private label and OEM.",
-      "image": "https://thdl45678-afk.github.io/assets/img/p-spray.jpg",
+      "serviceType": "Private-label and OEM manufacturing of room and fabric perfume sprays",
+      "provider": { "@id": "https://thdl45678-afk.github.io/#organization" },
       "brand": { "@type": "Brand", "name": "DAVY" },
-      "manufacturer": { "@id": "https://thdl45678-afk.github.io/#organization" },
-      "material": "Botanical fermented ethanol, fragrance",
+      "areaServed": { "@type": "Place", "name": "Worldwide" },
+      "image": "https://thdl45678-afk.github.io/assets/img/p-spray.jpg",
       "category": "Room and fabric fragrance"
     },
     {
-      "@type": "Product",
+      "@type": "Service",
       "@id": "https://thdl45678-afk.github.io/#car-diffuser",
-      "name": "DAVY Car Vent Wood Diffuser",
+      "name": "Car vent wood diffuser OEM / private-label production",
       "description": "Solid-wood vent diffuser with a laser-engraved face and a refill oil vial, made for car fragrance programmes and brand merchandise.",
-      "image": "https://thdl45678-afk.github.io/assets/img/p-vent.jpg",
+      "serviceType": "OEM and private-label manufacturing of car vent wood diffusers",
+      "provider": { "@id": "https://thdl45678-afk.github.io/#organization" },
       "brand": { "@type": "Brand", "name": "DAVY" },
-      "manufacturer": { "@id": "https://thdl45678-afk.github.io/#organization" },
-      "material": "Wood, fragrance oil",
+      "areaServed": { "@type": "Place", "name": "Worldwide" },
+      "image": "https://thdl45678-afk.github.io/assets/img/p-vent.jpg",
       "category": "Car fragrance"
     },
     {
-      "@type": "Product",
+      "@type": "Service",
       "@id": "https://thdl45678-afk.github.io/#hand-butter",
-      "name": "DAVY Scented Hand Butter — THE OPENING",
+      "name": "Scented hand butter private-label production — THE OPENING",
       "description": "Scented hand butter in a 50 ml tube, formulated with shea butter and the house fragrance. Available for private label.",
-      "image": "https://thdl45678-afk.github.io/assets/img/p-handbutter.jpg",
+      "serviceType": "Private-label manufacturing of scented hand butter",
+      "provider": { "@id": "https://thdl45678-afk.github.io/#organization" },
       "brand": { "@type": "Brand", "name": "DAVY" },
-      "manufacturer": { "@id": "https://thdl45678-afk.github.io/#organization" },
+      "areaServed": { "@type": "Place", "name": "Worldwide" },
+      "image": "https://thdl45678-afk.github.io/assets/img/p-handbutter.jpg",
       "category": "Hand care"
     },
     {
-      "@type": "Product",
+      "@type": "Service",
       "@id": "https://thdl45678-afk.github.io/#hand-wash",
-      "name": "DAVY Scented Hand Wash — THE OPENING",
+      "name": "Scented hand wash private-label production — THE OPENING",
       "description": "Scented hand wash in a 250 ml pump bottle, made for washrooms, hotel rooms and gift sets. Available for private label.",
-      "image": "https://thdl45678-afk.github.io/assets/img/p-handwash.jpg",
+      "serviceType": "Private-label manufacturing of scented hand wash",
+      "provider": { "@id": "https://thdl45678-afk.github.io/#organization" },
       "brand": { "@type": "Brand", "name": "DAVY" },
-      "manufacturer": { "@id": "https://thdl45678-afk.github.io/#organization" },
+      "areaServed": { "@type": "Place", "name": "Worldwide" },
+      "image": "https://thdl45678-afk.github.io/assets/img/p-handwash.jpg",
       "category": "Hand care"
     },
     {
